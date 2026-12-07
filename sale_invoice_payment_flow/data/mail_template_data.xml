@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="mail_template_order_unpaid_invoice" model="mail.template">
+        <field name="name">Sales: order, unpaid invoice and payment link</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="subject">Sales order {{ object.name }} and invoice to pay</field>
+        <field name="email_from">{{ object.company_id.email_formatted or user.email_formatted }}</field>
+        <field name="email_to">{{ object.partner_invoice_id.email or object.partner_id.email }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="False"/>
+        <field name="body_html" type="html">
+<div>
+    <p>Hello <t t-out="object.partner_id.name or ''"/>,</p>
+    <p>
+        Your order <strong t-out="object.name"/> is confirmed.
+        The sales order and the invoice to pay are attached.
+    </p>
+    <p>Pay this invoice online:</p>
+    <t t-out="object.get_sipf_payment_links_html()"/>
+    <p>Thank you.</p>
+</div>
+        </field>
+    </record>
+
+    <record id="mail_template_payment_receipt" model="mail.template">
+        <field name="name">Accounting: payment receipt and paid invoice</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="subject">Payment received for invoice {{ object.name }}</field>
+        <field name="email_from">{{ object.company_id.email_formatted or user.email_formatted }}</field>
+        <field name="email_to">{{ object.partner_id.email }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="False"/>
+        <field name="body_html" type="html">
+<div>
+    <p>Hello <t t-out="object.partner_id.name or ''"/>,</p>
+    <p>
+        We have received your payment for invoice
+        <strong t-out="object.name"/>.
+        The payment receipt and the paid invoice are attached.
+    </p>
+    <t t-out="object.get_sipf_paid_summary_html()"/>
+    <p>Thank you.</p>
+</div>
+        </field>
+    </record>
+
+</odoo>

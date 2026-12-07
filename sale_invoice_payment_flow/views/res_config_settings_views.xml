@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.sale.invoice.payment.flow</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='proforma_configuration']" position="after">
+                <setting id="sipf_auto_send" company_dependent="1"
+                         help="When a quotation is confirmed, email the sales order, the unpaid invoice and the payment link. Once the invoice is paid, email the receipt and the paid invoice.">
+                    <field name="sipf_auto_send"/>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

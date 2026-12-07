@@ -1,0 +1,107 @@
+name: Odoo 19 CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  ODOO_VERSION: "19.0"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Flake8
+        run: |
+          pip install flake8
+          flake8 sale_invoice_payment_flow .github/check_odoo_tests.py \
+            --max-line-length=120 \
+            --extend-ignore=E203,W503 \
+            --exclude=__init__.py
+
+  test:
+    name: Odoo 19 tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: odoo
+          POSTGRES_PASSWORD: odoo
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U odoo"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: System packages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            build-essential \
+            libxml2-dev libxslt1-dev libldap2-dev libsasl2-dev \
+            libpq-dev libjpeg-dev zlib1g-dev libffi-dev libssl-dev
+
+      - name: Cache Odoo source
+        id: cache-odoo
+        uses: actions/cache@v4
+        with:
+          path: /tmp/odoo
+          key: odoo-${{ env.ODOO_VERSION }}-${{ hashFiles('.github/workflows/ci.yml') }}
+
+      - name: Clone Odoo
+        if: steps.cache-odoo.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 --branch "${ODOO_VERSION}" \
+            https://github.com/odoo/odoo.git /tmp/odoo
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip wheel
+          pip install -r /tmp/odoo/requirements.txt
+
+      - name: Install the module and run its tests
+        run: |
+          set +e
+          python /tmp/odoo/odoo-bin \
+            --no-http \
+            --stop-after-init \
+            --db_host=localhost \
+            --db_port=5432 \
+            --db_user=odoo \
+            --db_password=odoo \
+            -d sipf_test \
+            --addons-path=/tmp/odoo/addons,${{ github.workspace }} \
+            -i sale_invoice_payment_flow \
+            --without-demo=all \
+            --test-enable \
+            --test-tags /sale_invoice_payment_flow \
+            --max-cron-threads=0 \
+            --log-level=test \
+            --logfile=/tmp/odoo-test.log
+          echo $? > /tmp/odoo-exit
+          set -e
+          python .github/check_odoo_tests.py /tmp/odoo-test.log /tmp/odoo-exit
