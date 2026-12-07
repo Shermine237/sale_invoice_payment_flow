@@ -1,0 +1,223 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* sale_invoice_payment_flow
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 12:05+0000\n"
+"PO-Revision-Date: 2026-12-07 12:05+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: sale_invoice_payment_flow
+#: model:mail.template,body_html:sale_invoice_payment_flow.mail_template_payment_receipt
+msgid ""
+"<div>\n"
+"    <p>Hello <t t-out=\"object.partner_id.name or ''\"/>,</p>\n"
+"    <p>\n"
+"        We have received your payment for invoice\n"
+"        <strong t-out=\"object.name\"/>.\n"
+"        The payment receipt and the paid invoice are attached.\n"
+"    </p>\n"
+"    <t t-out=\"object.get_sipf_paid_summary_html()\"/>\n"
+"    <p>Thank you.</p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: sale_invoice_payment_flow
+#: model:mail.template,body_html:sale_invoice_payment_flow.mail_template_order_unpaid_invoice
+msgid ""
+"<div>\n"
+"    <p>Hello <t t-out=\"object.partner_id.name or ''\"/>,</p>\n"
+"    <p>\n"
+"        Your order <strong t-out=\"object.name\"/> is confirmed.\n"
+"        The sales order and the invoice to pay are attached.\n"
+"    </p>\n"
+"    <p>Pay this invoice online:</p>\n"
+"    <t t-out=\"object.get_sipf_payment_links_html()\"/>\n"
+"    <p>Thank you.</p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: sale_invoice_payment_flow
+#: model:mail.template,name:sale_invoice_payment_flow.mail_template_payment_receipt
+msgid "Accounting: payment receipt and paid invoice"
+msgstr ""
+
+#. module: sale_invoice_payment_flow
+#. odoo-python
+#: code:addons/sale_invoice_payment_flow/models/sipf_mail.py:0
+#: code:addons/sale_invoice_payment_flow/sale_invoice_payment_flow/models/sipf_mail.py:0
+msgid "Automatic sending cancelled: the customer has no email address."
+msgstr ""
+
+#. module: sale_invoice_payment_flow
+#: model:ir.model.fields,field_description:sale_invoice_payment_flow.field_res_company__sipf_auto_send
+#: model:ir.model.fields,field_description:sale_invoice_payment_flow.field_res_config_settings__sipf_auto_send
+msgid "Automatically send order, invoice and receipt"
+msgstr ""
+
+#. module: sale_invoice_payment_flow
+#: model:ir.model,name:sale_invoice_payment_flow.model_res_company
+msgid "Companies"
+msgstr "Sociétés"
+
+#. module: sale_invoice_payment_flow
+#: model:ir.model,name:sale_invoice_payment_flow.model_res_config_settings
+msgid "Config Settings"
+msgstr "Paramètres de configuration"
+
+#. module: sale_invoice_payment_flow
+#: model:ir.model.fields,field_description:sale_invoice_payment_flow.field_account_move__display_name
+#: model:ir.model.fields,field_description:sale_invoice_payment_flow.field_res_company__display_name
+#: model:ir.model.fields,field_description:sale_invoice_payment_flow.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:sale_invoice_payment_flow.field_sale_order__display_name
+#: model:ir.model.fields,field_description:sale_invoice_payment_flow.field_sale_order_line__display_name
+#: model:ir.model.fields,field_description:sale_invoice_payment_flow.field_sipf_mail_mixin__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: sale_invoice_payment_flow
+#. odoo-python
+#: code:addons/sale_invoice_payment_flow/models/sipf_mail.py:0
+#: code:addons/sale_invoice_payment_flow/sale_invoice_payment_flow/models/sipf_mail.py:0
+msgid "Email template not found: %s"
+msgstr ""
+
+#. module: sale_invoice_payment_flow
+#: model:ir.model.fields,field_description:sale_invoice_payment_flow.field_account_move__id
+#: model:ir.model.fields,field_description:sale_invoice_payment_flow.field_res_company__id
+#: model:ir.model.fields,field_description:sale_invoice_payment_flow.field_res_config_settings__id
+#: model:ir.model.fields,field_description:sale_invoice_payment_flow.field_sale_order__id
+#: model:ir.model.fields,field_description:sale_invoice_payment_flow.field_sale_order_line__id
+#: model:ir.model.fields,field_description:sale_invoice_payment_flow.field_sipf_mail_mixin__id
+msgid "ID"
+msgstr ""
+
+#. module: sale_invoice_payment_flow
+#: model:ir.model.fields,field_description:sale_invoice_payment_flow.field_sale_order__sipf_invoice_ordered_qty
+msgid "Invoice ordered quantities"
+msgstr ""
+
+#. module: sale_invoice_payment_flow
+#: model:ir.model,name:sale_invoice_payment_flow.model_account_move
+msgid "Journal Entry"
+msgstr "Pièce comptable"
+
+#. module: sale_invoice_payment_flow
+#: model:ir.model.fields,help:sale_invoice_payment_flow.field_sale_order__sipf_invoice_ordered_qty
+msgid ""
+"Keeps this order invoiceable from the ordered quantity, including products "
+"set to delivered quantities."
+msgstr ""
+
+#. module: sale_invoice_payment_flow
+#. odoo-python
+#: code:addons/sale_invoice_payment_flow/models/sale_order.py:0
+#: code:addons/sale_invoice_payment_flow/sale_invoice_payment_flow/models/sale_order.py:0
+msgid "No document was sent: the order has no line that can be invoiced."
+msgstr ""
+
+#. module: sale_invoice_payment_flow
+#. odoo-python
+#: code:addons/sale_invoice_payment_flow/models/sale_order.py:0
+#: code:addons/sale_invoice_payment_flow/sale_invoice_payment_flow/models/sale_order.py:0
+msgid "Only a confirmed sales order can be sent."
+msgstr ""
+
+#. module: sale_invoice_payment_flow
+#. odoo-python
+#: code:addons/sale_invoice_payment_flow/models/account_move.py:0
+#: code:addons/sale_invoice_payment_flow/sale_invoice_payment_flow/models/account_move.py:0
+msgid "Only a paid customer invoice can be resent."
+msgstr ""
+
+#. module: sale_invoice_payment_flow
+#: model:ir.model.fields,field_description:sale_invoice_payment_flow.field_sale_order__sipf_order_invoice_mail_sent
+msgid "Order and invoice sent"
+msgstr ""
+
+#. module: sale_invoice_payment_flow
+#. odoo-python
+#: code:addons/sale_invoice_payment_flow/models/sipf_mail.py:0
+#: code:addons/sale_invoice_payment_flow/sale_invoice_payment_flow/models/sipf_mail.py:0
+msgid "PDF report not found: %s"
+msgstr ""
+
+#. module: sale_invoice_payment_flow
+#: model:ir.model.fields,field_description:sale_invoice_payment_flow.field_account_bank_statement_line__sipf_paid_mail_sent
+#: model:ir.model.fields,field_description:sale_invoice_payment_flow.field_account_move__sipf_paid_mail_sent
+msgid "Paid invoice and receipt sent"
+msgstr ""
+
+#. module: sale_invoice_payment_flow
+#: model:mail.template,subject:sale_invoice_payment_flow.mail_template_payment_receipt
+msgid "Payment received for invoice {{ object.name }}"
+msgstr ""
+
+#. module: sale_invoice_payment_flow
+#: model_terms:ir.ui.view,arch_db:sale_invoice_payment_flow.view_order_form
+msgid "Resend order and invoice"
+msgstr ""
+
+#. module: sale_invoice_payment_flow
+#: model_terms:ir.ui.view,arch_db:sale_invoice_payment_flow.view_move_form
+msgid "Resend paid invoice and receipt"
+msgstr ""
+
+#. module: sale_invoice_payment_flow
+#: model:ir.model,name:sale_invoice_payment_flow.model_sale_order
+msgid "Sales Order"
+msgstr "Commande client"
+
+#. module: sale_invoice_payment_flow
+#: model:ir.model,name:sale_invoice_payment_flow.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Ligne de commande"
+
+#. module: sale_invoice_payment_flow
+#: model:ir.model,name:sale_invoice_payment_flow.model_sipf_mail_mixin
+msgid "Sales and payment document emails"
+msgstr ""
+
+#. module: sale_invoice_payment_flow
+#: model:mail.template,subject:sale_invoice_payment_flow.mail_template_order_unpaid_invoice
+msgid "Sales order {{ object.name }} and invoice to pay"
+msgstr ""
+
+#. module: sale_invoice_payment_flow
+#: model:mail.template,name:sale_invoice_payment_flow.mail_template_order_unpaid_invoice
+msgid "Sales: order, unpaid invoice and payment link"
+msgstr ""
+
+#. module: sale_invoice_payment_flow
+#. odoo-python
+#: code:addons/sale_invoice_payment_flow/models/sipf_mail.py:0
+#: code:addons/sale_invoice_payment_flow/sale_invoice_payment_flow/models/sipf_mail.py:0
+msgid "The email to %s could not be sent. %s"
+msgstr ""
+
+#. module: sale_invoice_payment_flow
+#: model:ir.model.fields,help:sale_invoice_payment_flow.field_res_company__sipf_auto_send
+#: model:ir.model.fields,help:sale_invoice_payment_flow.field_res_config_settings__sipf_auto_send
+msgid ""
+"When a quotation is confirmed, email the customer the sales order, the "
+"unpaid invoice and the payment link. Once the invoice is paid, email the "
+"receipt and the paid invoice."
+msgstr ""
+
+#. module: sale_invoice_payment_flow
+#: model_terms:ir.ui.view,arch_db:sale_invoice_payment_flow.res_config_settings_view_form
+msgid ""
+"When a quotation is confirmed, email the sales order, the unpaid invoice and"
+" the payment link. Once the invoice is paid, email the receipt and the paid "
+"invoice."
+msgstr ""
