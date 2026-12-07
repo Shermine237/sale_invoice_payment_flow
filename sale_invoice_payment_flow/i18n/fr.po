@@ -30,6 +30,17 @@ msgid ""
 "</div>\n"
 "        "
 msgstr ""
+"<div>\n"
+"    <p>Bonjour <t t-out=\"object.partner_id.name or ''\"/>,</p>\n"
+"    <p>\n"
+"        Nous avons bien reçu votre paiement pour la facture\n"
+"        <strong t-out=\"object.name\"/>.\n"
+"        Le reçu de paiement ainsi que la facture acquittée sont en pièces jointes.\n"
+"    </p>\n"
+"    <t t-out=\"object.get_sipf_paid_summary_html()\"/>\n"
+"    <p>Merci.</p>\n"
+"</div>\n"
+"        "
 
 #. module: sale_invoice_payment_flow
 #: model:mail.template,body_html:sale_invoice_payment_flow.mail_template_order_unpaid_invoice
@@ -46,24 +57,35 @@ msgid ""
 "</div>\n"
 "        "
 msgstr ""
+"<div>\n"
+"    <p>Bonjour <t t-out=\"object.partner_id.name or ''\"/>,</p>\n"
+"    <p>\n"
+"        Votre commande <strong t-out=\"object.name\"/> est confirmée.\n"
+"        Le bon de commande ainsi que la facture à régler sont en pièces jointes.\n"
+"    </p>\n"
+"    <p>Payez cette facture en ligne :</p>\n"
+"    <t t-out=\"object.get_sipf_payment_links_html()\"/>\n"
+"    <p>Merci.</p>\n"
+"</div>\n"
+"        "
 
 #. module: sale_invoice_payment_flow
 #: model:mail.template,name:sale_invoice_payment_flow.mail_template_payment_receipt
 msgid "Accounting: payment receipt and paid invoice"
-msgstr ""
+msgstr "Comptabilité : reçu de paiement et facture acquittée"
 
 #. module: sale_invoice_payment_flow
 #. odoo-python
 #: code:addons/sale_invoice_payment_flow/models/sipf_mail.py:0
 #: code:addons/sale_invoice_payment_flow/sale_invoice_payment_flow/models/sipf_mail.py:0
 msgid "Automatic sending cancelled: the customer has no email address."
-msgstr ""
+msgstr "Envoi automatique annulé : le client ne possède aucune adresse e-mail."
 
 #. module: sale_invoice_payment_flow
 #: model:ir.model.fields,field_description:sale_invoice_payment_flow.field_res_company__sipf_auto_send
 #: model:ir.model.fields,field_description:sale_invoice_payment_flow.field_res_config_settings__sipf_auto_send
 msgid "Automatically send order, invoice and receipt"
-msgstr ""
+msgstr "Envoyer automatiquement la commande, la facture et le reçu"
 
 #. module: sale_invoice_payment_flow
 #: model:ir.model,name:sale_invoice_payment_flow.model_res_company
@@ -90,7 +112,7 @@ msgstr "Nom d'affichage"
 #: code:addons/sale_invoice_payment_flow/models/sipf_mail.py:0
 #: code:addons/sale_invoice_payment_flow/sale_invoice_payment_flow/models/sipf_mail.py:0
 msgid "Email template not found: %s"
-msgstr ""
+msgstr "Modèle d'e-mail introuvable : %s"
 
 #. module: sale_invoice_payment_flow
 #: model:ir.model.fields,field_description:sale_invoice_payment_flow.field_account_move__id
@@ -100,12 +122,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_invoice_payment_flow.field_sale_order_line__id
 #: model:ir.model.fields,field_description:sale_invoice_payment_flow.field_sipf_mail_mixin__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: sale_invoice_payment_flow
 #: model:ir.model.fields,field_description:sale_invoice_payment_flow.field_sale_order__sipf_invoice_ordered_qty
 msgid "Invoice ordered quantities"
-msgstr ""
+msgstr "Facturer les quantités commandées"
 
 #. module: sale_invoice_payment_flow
 #: model:ir.model,name:sale_invoice_payment_flow.model_account_move
@@ -118,60 +140,62 @@ msgid ""
 "Keeps this order invoiceable from the ordered quantity, including products "
 "set to delivered quantities."
 msgstr ""
+"Permet de facturer cette commande sur la base des quantités commandées, y compris pour les produits "
+"configurés pour être facturés selon les quantités livrées."
 
 #. module: sale_invoice_payment_flow
 #. odoo-python
 #: code:addons/sale_invoice_payment_flow/models/sale_order.py:0
 #: code:addons/sale_invoice_payment_flow/sale_invoice_payment_flow/models/sale_order.py:0
 msgid "No document was sent: the order has no line that can be invoiced."
-msgstr ""
+msgstr "Aucun document n'a été envoyé : la commande ne contient aucune ligne pouvant être facturée."
 
 #. module: sale_invoice_payment_flow
 #. odoo-python
 #: code:addons/sale_invoice_payment_flow/models/sale_order.py:0
 #: code:addons/sale_invoice_payment_flow/sale_invoice_payment_flow/models/sale_order.py:0
 msgid "Only a confirmed sales order can be sent."
-msgstr ""
+msgstr "Seule une commande client confirmée peut être envoyée."
 
 #. module: sale_invoice_payment_flow
 #. odoo-python
 #: code:addons/sale_invoice_payment_flow/models/account_move.py:0
 #: code:addons/sale_invoice_payment_flow/sale_invoice_payment_flow/models/account_move.py:0
 msgid "Only a paid customer invoice can be resent."
-msgstr ""
+msgstr "Seule une facture client payée peut être renvoyée."
 
 #. module: sale_invoice_payment_flow
 #: model:ir.model.fields,field_description:sale_invoice_payment_flow.field_sale_order__sipf_order_invoice_mail_sent
 msgid "Order and invoice sent"
-msgstr ""
+msgstr "Commande et facture envoyées"
 
 #. module: sale_invoice_payment_flow
 #. odoo-python
 #: code:addons/sale_invoice_payment_flow/models/sipf_mail.py:0
 #: code:addons/sale_invoice_payment_flow/sale_invoice_payment_flow/models/sipf_mail.py:0
 msgid "PDF report not found: %s"
-msgstr ""
+msgstr "Rapport PDF introuvable : %s"
 
 #. module: sale_invoice_payment_flow
 #: model:ir.model.fields,field_description:sale_invoice_payment_flow.field_account_bank_statement_line__sipf_paid_mail_sent
 #: model:ir.model.fields,field_description:sale_invoice_payment_flow.field_account_move__sipf_paid_mail_sent
 msgid "Paid invoice and receipt sent"
-msgstr ""
+msgstr "Facture acquittée et reçu envoyés"
 
 #. module: sale_invoice_payment_flow
 #: model:mail.template,subject:sale_invoice_payment_flow.mail_template_payment_receipt
 msgid "Payment received for invoice {{ object.name }}"
-msgstr ""
+msgstr "Paiement reçu pour la facture {{ object.name }}"
 
 #. module: sale_invoice_payment_flow
 #: model_terms:ir.ui.view,arch_db:sale_invoice_payment_flow.view_order_form
 msgid "Resend order and invoice"
-msgstr ""
+msgstr "Renvoyer la commande et la facture"
 
 #. module: sale_invoice_payment_flow
 #: model_terms:ir.ui.view,arch_db:sale_invoice_payment_flow.view_move_form
 msgid "Resend paid invoice and receipt"
-msgstr ""
+msgstr "Renvoyer la facture acquittée et le reçu"
 
 #. module: sale_invoice_payment_flow
 #: model:ir.model,name:sale_invoice_payment_flow.model_sale_order
@@ -186,24 +210,24 @@ msgstr "Ligne de commande"
 #. module: sale_invoice_payment_flow
 #: model:ir.model,name:sale_invoice_payment_flow.model_sipf_mail_mixin
 msgid "Sales and payment document emails"
-msgstr ""
+msgstr "E-mails des documents de vente et de paiement"
 
 #. module: sale_invoice_payment_flow
 #: model:mail.template,subject:sale_invoice_payment_flow.mail_template_order_unpaid_invoice
 msgid "Sales order {{ object.name }} and invoice to pay"
-msgstr ""
+msgstr "Commande client {{ object.name }} et facture à régler"
 
 #. module: sale_invoice_payment_flow
 #: model:mail.template,name:sale_invoice_payment_flow.mail_template_order_unpaid_invoice
 msgid "Sales: order, unpaid invoice and payment link"
-msgstr ""
+msgstr "Ventes : commande, facture impayée et lien de paiement"
 
 #. module: sale_invoice_payment_flow
 #. odoo-python
 #: code:addons/sale_invoice_payment_flow/models/sipf_mail.py:0
 #: code:addons/sale_invoice_payment_flow/sale_invoice_payment_flow/models/sipf_mail.py:0
 msgid "The email to %s could not be sent. %s"
-msgstr ""
+msgstr "L'e-mail destiné à %s n'a pas pu être envoyé. %s"
 
 #. module: sale_invoice_payment_flow
 #: model:ir.model.fields,help:sale_invoice_payment_flow.field_res_company__sipf_auto_send
@@ -213,6 +237,9 @@ msgid ""
 "unpaid invoice and the payment link. Once the invoice is paid, email the "
 "receipt and the paid invoice."
 msgstr ""
+"Lorsqu'un devis est confirmé, envoyer au client par e-mail le bon de commande, "
+"la facture impayée et le lien de paiement. Une fois la facture payée, envoyer "
+"le reçu de paiement et la facture acquittée."
 
 #. module: sale_invoice_payment_flow
 #: model_terms:ir.ui.view,arch_db:sale_invoice_payment_flow.res_config_settings_view_form
@@ -221,3 +248,6 @@ msgid ""
 " the payment link. Once the invoice is paid, email the receipt and the paid "
 "invoice."
 msgstr ""
+"Lorsqu'un devis est confirmé, envoyer par e-mail le bon de commande, la facture impayée "
+"et le lien de paiement. Une fois la facture payée, envoyer le reçu de paiement "
+"et la facture acquittée."
