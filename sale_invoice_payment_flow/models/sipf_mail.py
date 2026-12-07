@@ -48,7 +48,8 @@ class SipfMailMixin(models.AbstractModel):
     def _sipf_render_pdf(self, report_xmlid, report_name, res_ids, filename):
         """Render a PDF. Tests replace this method so wkhtmltopdf is not required."""
         report = self._sipf_report(report_xmlid, report_name)
-        rendered = report.sudo()._render_qweb_pdf(res_ids)
+        # Odoo 19: report_ref first, then the record ids. A bare list is rejected.
+        rendered = report.sudo()._render_qweb_pdf(report, res_ids)
         content = rendered[0] if isinstance(rendered, (tuple, list)) else rendered
         return filename, content
 
