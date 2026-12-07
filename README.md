@@ -12,6 +12,9 @@ When **Automatically send order, invoice and receipt** is enabled on the company
    - the sales order PDF (`Sales_order_…`);
    - the unpaid invoice PDF (`Invoice_…`);
    - a portal payment link for each invoice that is still due.
+
+Products set to **Delivered quantities** are still invoiced on the ordered quantity, so the invoice exists before the delivery. A later delivery does not turn that quantity into a refund.
+
 2. When that customer invoice becomes fully paid (`paid` or `in_payment`), a second email is sent with:
    - the paid invoice PDF (`Paid_invoice_…`);
    - one payment receipt PDF per reconciled payment (`Payment_receipt_…`).

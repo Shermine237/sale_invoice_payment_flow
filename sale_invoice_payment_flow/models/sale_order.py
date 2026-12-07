@@ -4,7 +4,7 @@ import logging
 
 from markupsafe import Markup, escape
 
-from odoo import _, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools.misc import formatLang
 
@@ -22,6 +22,11 @@ class SaleOrder(models.Model):
         copy=False,
         readonly=True,
         tracking=True,
+    )
+    sipf_invoice_ordered_qty = fields.Boolean(
+        string="Invoice ordered quantities",
+        copy=False,
+        help="Keeps this order invoiceable from the ordered quantity, including products set to delivered quantities.",
     )
 
     def action_confirm(self):
@@ -88,6 +93,10 @@ class SaleOrder(models.Model):
             lambda move: move.move_type == 'out_invoice' and move.state != 'cancel'
         )
         if not existing:
+            # Delivered-quantity products have nothing to invoice at confirmation.
+            # Bill the ordered quantity instead, and keep that rule afterwards so
+            # a later delivery does not turn the line into a refund.
+            self.sipf_invoice_ordered_qty = True
             try:
                 existing = self.with_context(sipf_defer_paid_mail=True)._create_invoices()
             except UserError as error:
@@ -167,3 +176,24 @@ class SaleOrder(models.Model):
                 Markup('<p><a href="%s">%s</a></p>') % (escape(url), escape(label))
             )
         return Markup('').join(blocks)
+
+
+class SaleOrderLine(models.Model):
+    _inherit = 'sale.order.line'
+
+    @api.depends('order_id.sipf_invoice_ordered_qty')
+    def _compute_qty_to_invoice(self):
+        super()._compute_qty_to_invoice()
+        forced = self.filtered(
+            lambda line: line.order_id.sipf_invoice_ordered_qty and line.state == 'sale' and not line.display_type
+        )
+        for line in forced.filtered(lambda line: line.product_id.type != 'combo'):
+            line.qty_to_invoice = line.product_uom_qty - line.qty_invoiced
+        for line in forced.filtered(lambda line: line.product_id.type == 'combo'):
+            invoiced_children = line.linked_line_ids.filtered(
+                lambda child: child.combo_item_id and child.qty_to_invoice
+            )
+            if invoiced_children:
+                line.qty_to_invoice = line.product_uom_qty - line.qty_invoiced
+            else:
+                line.qty_to_invoice = 0

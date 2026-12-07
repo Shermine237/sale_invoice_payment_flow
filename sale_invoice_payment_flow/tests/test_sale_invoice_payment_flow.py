@@ -111,6 +111,23 @@ class TestSaleInvoicePaymentFlow(TestSaleCommon):
         self.assertTrue(any(name.startswith('Sales_order_') for name in names))
         self.assertTrue(any(name.startswith('Invoice_') for name in names))
 
+    def test_delivered_policy_is_invoiced_on_ordered_quantity(self):
+        if 'invoice_policy' not in self.product_a._fields:
+            self.skipTest("This database has no invoicing policy on products.")
+        self.product_a.invoice_policy = 'delivery'
+        order = self._new_order()
+        with self._patch_delivery():
+            order.action_confirm()
+
+        self.assertTrue(order.sipf_invoice_ordered_qty)
+        self.assertTrue(order.sipf_order_invoice_mail_sent)
+        invoice = order.invoice_ids
+        self.assertEqual(len(invoice), 1)
+        self.assertEqual(invoice.state, 'posted')
+        line = order.order_line.filtered(lambda item: not item.display_type)[:1]
+        self.assertEqual(line.qty_invoiced, line.product_uom_qty)
+        self.assertEqual(line.qty_to_invoice, 0)
+
     def test_payment_sends_receipt_and_paid_invoice_once(self):
         order = self._new_order()
         with self._patch_delivery():
