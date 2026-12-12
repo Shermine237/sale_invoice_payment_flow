@@ -94,7 +94,7 @@ class TestSaleInvoicePaymentFlow(TestSaleCommon):
         self.assertGreater(invoice.amount_residual, 0)
         self.assertFalse(invoice.sipf_paid_mail_sent)
 
-        self.assertIn('sale.action_report_saleorder', reports)
+        self.assertNotIn('sale.action_report_saleorder', reports)
         self.assertIn('account.account_invoices_without_payment', reports)
         self.assertNotIn('account.action_report_payment_receipt', reports)
 
@@ -108,7 +108,7 @@ class TestSaleInvoicePaymentFlow(TestSaleCommon):
         body = str(mail.body_html or '')
         self.assertIn('/my/invoices/%s' % invoice.id, body)
         names = mail.attachment_ids.mapped('name')
-        self.assertTrue(any(name.startswith('Sales_order_') for name in names))
+        self.assertFalse(any(name.startswith('Sales_order_') for name in names))
         self.assertTrue(any(name.startswith('Invoice_') for name in names))
 
     def test_delivered_policy_is_invoiced_on_ordered_quantity(self):

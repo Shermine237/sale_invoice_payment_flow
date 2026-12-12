@@ -134,8 +134,7 @@ class SaleOrder(models.Model):
 
     def _sipf_send_unpaid_pack(self, invoices):
         self.ensure_one()
-        attachments = self._sipf_order_pdf()
-        attachments |= self._sipf_invoice_pdfs(
+        attachments = self._sipf_invoice_pdfs(
             invoices,
             'account.account_invoices_without_payment',
             'account.report_invoice',
